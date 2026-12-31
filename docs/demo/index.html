@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Courses Notebook · App walkthrough</title>
+<style>
+  * {box-sizing:border-box}
+  body {margin:0;display:grid;place-items:center;min-height:100svh;background:#f5f4fa;color:#211d35;font:17px/1.6 system-ui,sans-serif}
+  main {width:min(1040px,93vw);padding:32px 0;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:7%}
+  section {padding:0 0 0 6%}
+  header {font-size:.95rem;color:#534c88;font-weight:700;letter-spacing:.025em}
+  h1 {font-size:clamp(2rem,4.3vw,3.6rem);line-height:1.05;letter-spacing:-.046em;margin:.38em 0}
+  p {max-width:43ch;min-height:6.4em;color:#49445c;margin:0}
+  figure {display:flex;justify-content:center;margin:0}
+  img {width:min(100%,37vh,365px);height:auto;box-shadow:0 24px 48px -16px #352c542e;border-radius:26px;border:6px solid #2c293a;background:white}
+  nav {display:flex;align-items:center;gap:12px;margin:24px 0}
+  button {font:inherit;font-weight:600;font-size:1rem;cursor:pointer;padding:11px 22px;border-radius:28px;border:1px solid #c6c2da;background:white;color:#4c4578}
+  button:disabled {opacity:.46;cursor:default}
+  button:last-child {color:white;background:#564c99;border-color:#564c99}
+  button:not(:disabled):hover {box-shadow:0 0 0 3px #cac5e6}
+  #count {font-size:.92rem;color:#534c88;margin-right:auto;font-variant-numeric:tabular-nums}
+  small {display:block;border-top:1px solid #dcd8e9;padding-top:16px;color:#615b73;font-size:.83rem}
+  @media(max-width:720px) {
+    main {display:flex;flex-direction:column;gap:20px;padding:16px 0 24px;width:90vw}
+    section {padding:0;width:100%} h1 {font-size:1.8rem} p {font-size:.94rem;min-height:0}
+    nav {margin:12px 0} button {padding:7px 16px} small {padding-top:8px}
+    img {width:min(64vw,285px)}
+  }
+</style>
+<main>
+  <section>
+    <header>My Courses Notebook</header>
+    <div aria-live="polite">
+      <h1></h1>
+      <p></p>
+    </div>
+    <nav aria-label="Walkthrough">
+      <span id="count"></span>
+      <button id="back">Back</button>
+      <button id="next">Next</button>
+    </nav>
+    <small>Offline walkthrough with Flutter screenshots, sample notes and simulated AI replies. No account or network connection is needed.</small>
+  </section>
+  <figure><img alt=""></figure>
+</main>
+<script>
+const steps = [
+  ['courses','Choose a notebook','My Courses shows two courses and three entries. Open Flutter to explore its notebook, or choose AI Assistant here to search across all courses.'],
+  ['notebook','Find a lecture','The Flutter notebook has a dated project and a bookmarked lecture. Search the text or filter by type. The sparkle button opens the assistant with Flutter already selected.'],
+  ['answer','Ask about Flutter','The student asks what the last lecture covered. The answer describes the counter example and cites Stateful widgets. Tap that source in the app to check the answer.'],
+  ['source','Check the source','The original lecture describes the State object and the counter. The bookmark is still set. Choose Summarize for a shorter version or Organize for headings and bullets.'],
+  ['summary','Compare the texts','Review the proposed summary alongside the original. Choosing Keep original leaves the full lecture intact. Here the student keeps it and requests an organized version.'],
+  ['approval','Approve or cancel','Replace original opens a second confirmation. Replace saves only the content if the note is still unchanged. In this walkthrough the student cancels and keeps the full note.']
+];
+const back = document.querySelector('#back'), next = document.querySelector('#next');
+let step = 0;
+function show(index) {
+  step = index;
+  const [image,title,description] = steps[step];
+  document.querySelector('img').src = image+'.png';
+  document.querySelector('img').alt = 'Flutter app screen for step '+(step+1)+' — '+title;
+  document.querySelector('h1').textContent = title;
+  document.querySelector('p').textContent = description;
+  document.querySelector('#count').textContent = (step+1)+' / '+steps.length;
+  back.disabled = step === 0;
+  next.textContent = step === steps.length-1 ? 'Restart' : 'Next';
+}
+back.onclick = () => show(Math.max(0,step-1));
+next.onclick = () => show((step+1)%steps.length);
+document.addEventListener('keydown',event => {
+  if (event.key === 'ArrowRight') next.click();
+  if (event.key === 'ArrowLeft') back.click();
+});
+show(0);
+</script>
+</html>

@@ -1,0 +1,6 @@
+project_id = "my-courses-notebook"
+
+# Validate the bearer token against Supabase Auth inside the function.
+# This supports both legacy and asymmetric project signing keys.
+[functions.notebook-assistant]
+verify_jwt = false
